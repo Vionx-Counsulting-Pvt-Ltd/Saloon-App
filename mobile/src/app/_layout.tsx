@@ -7,6 +7,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { PhoneFrame } from '@/components/PhoneFrame';
 import { StoreProvider, useStore } from '@/lib/store';
 import { c } from '@/lib/theme';
 
@@ -31,7 +32,7 @@ function App() {
   }, [show]);
   if (!show) return null;
   return (
-    <>
+    <PhoneFrame>
       <StatusBar style="auto" />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg } }}>
         <Stack.Screen name="index" />
@@ -50,6 +51,6 @@ function App() {
           <Stack.Screen name="favourites" />
         </Stack.Protected>
       </Stack>
-    </>
+    </PhoneFrame>
   );
 }
