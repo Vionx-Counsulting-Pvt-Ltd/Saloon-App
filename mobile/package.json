@@ -44,7 +44,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test src/lib/*.test.ts",
     "build:web": "expo export --platform web",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "build:pages": "WEB_BASE_URL=/Saloon-App expo export --platform web --output-dir dist-pages --clear"
   },
   "private": true
 }

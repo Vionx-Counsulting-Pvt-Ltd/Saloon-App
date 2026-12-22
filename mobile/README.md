@@ -47,3 +47,9 @@ npm run typecheck
 npm test
 npm run lint
 ```
+
+## Client preview link
+
+The browser version is hosted on GitHub Pages from the `gh-pages` branch: https://vionx-counsulting-pvt-ltd.github.io/Saloon-App/
+
+To update it, run `npm run build:pages`, then replace the contents of the `gh-pages` branch with `dist-pages/`. Keep the empty `.nojekyll` file, and copy `index.html` to `404.html` so links to inner pages work.
