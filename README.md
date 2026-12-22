@@ -1,8 +1,11 @@
-# Salon App – UI design
+# Salon App
 
-UI design for a salon booking platform: a customer mobile app and a salon module for the ERP (desktop / admin).
+A salon booking platform: a customer mobile app and a salon module for the ERP (desktop / admin).
 
-This repository holds design files, not application code. All names, prices, figures, offer codes and review text in the screens are sample data. Salon names, addresses and suppliers are bracketed placeholders.
+- **`mobile/`** – the working customer app (demo build with sample data). See [mobile/README.md](mobile/README.md) to run it.
+- **`design/`** – UI designs for the app and the ERP salon module. The ERP module is design only so far.
+
+All names, prices, figures, offer codes and review text in the screens are sample data. Salon names, addresses and suppliers are bracketed placeholders.
 
 ## Previews
 
