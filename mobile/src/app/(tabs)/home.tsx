@@ -1,11 +1,12 @@
 import { router } from 'expo-router';
 import { Image, Pressable, ScrollView, View } from 'react-native';
+import { RoseHome } from '@/components/rose/RoseHome';
 import { Button, Card, DarkCard, H2, Icon, IconButton, Muted, Screen, T, TextLink, TierPill, s, type IconName } from '@/components/ui';
 import { salons, services, type Category } from '@/lib/catalog';
 import { salonImages } from '@/lib/images';
 import { lkr } from '@/lib/pricing';
 import { useStore } from '@/lib/store';
-import { c } from '@/lib/theme';
+import { c, isPink } from '@/lib/theme';
 
 const quick: { label: string; icon: IconName; go: () => void }[] = [
   { label: 'Salons', icon: 'storefront-outline', go: () => router.navigate('/salons') },
@@ -16,7 +17,7 @@ const quick: { label: string; icon: IconName; go: () => void }[] = [
 const categories: Category[] = ['Hair', 'Skin', 'Nails', 'Bridal', 'Barber', 'Spa'];
 const cheapest = (cat: Category) => Math.min(...services.filter((x) => x.category === cat && !x.addOn).map((x) => x.price));
 
-export default function Home() {
+function Home() {
   const { data, signedIn } = useStore();
   const first = data.profile.name.split(' ')[0];
   return (
@@ -69,3 +70,5 @@ export default function Home() {
     </Screen>
   );
 }
+
+export default isPink ? RoseHome : Home;

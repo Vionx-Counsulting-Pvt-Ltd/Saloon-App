@@ -56,4 +56,4 @@ To update it, run `npm run build:pages`, then replace the contents of the `gh-pa
 
 ### Pink version
 
-A pink colour option is hosted at https://vionx-counsulting-pvt-ltd.github.io/Saloon-App/pink/. Colours for both versions are in `src/lib/theme.ts`; pink pictures are in `assets/images-pink`. Build it with `npm run build:pages-pink` after `build:pages`; it goes into `dist-pages/pink`. In the hosted copy, `404.html` also sends reloaded `/pink/...` pages back to the pink app.
+The pink version has its own fonts (Poppins, Rubik), welcome, login, home and explore screens (`src/components/rose`). It is hosted at https://vionx-counsulting-pvt-ltd.github.io/Saloon-App/pink/. Colours for both versions are in `src/lib/theme.ts`; pink pictures are in `assets/images-pink`. Build it with `npm run build:pages-pink` after `build:pages`; it goes into `dist-pages/pink`. In the hosted copy, `404.html` also sends reloaded `/pink/...` pages back to the pink app.

@@ -23,8 +23,8 @@ export function DateTimePicker({ date, time, slots, onDate, onTime }: { date: st
         {slots.filter((x) => x.available).map((x) => {
           const on = x.time === time;
           return (
-            <Pressable key={x.time} accessibilityRole="button" accessibilityState={{ selected: on }} onPress={() => onTime(x.time)} style={{ width: '23%', flexGrow: 1, maxWidth: '24%', height: 44, borderRadius: 14, borderWidth: 1, borderColor: on ? c.accent : c.line, backgroundColor: on ? c.accent : c.white, alignItems: 'center', justifyContent: 'center' }}>
-              <T w={on ? 'bold' : 'medium'} size={12}>{formatTime(x.time)}</T>
+            <Pressable key={x.time} accessibilityRole="button" accessibilityState={{ selected: on }} onPress={() => onTime(x.time)} style={{ width: '23%', flexGrow: 1, maxWidth: '24%', height: 44, borderRadius: 14, borderWidth: 1, borderColor: on ? c.pick : c.line, backgroundColor: on ? c.pick : c.white, alignItems: 'center', justifyContent: 'center' }}>
+              <T w={on ? 'bold' : 'medium'} size={12} color={on ? c.onPick : c.ink}>{formatTime(x.time)}</T>
             </Pressable>
           );
         })}

@@ -14,3 +14,22 @@ export const portraits: Record<string, ImageSourcePropType> = {
   ruwani: isPink ? require('../../assets/images-pink/ruwani.png') : require('../../assets/images/ruwani.png'),
   nimali: isPink ? require('../../assets/images-pink/nimali.png') : require('../../assets/images/nimali.png'),
 };
+
+// Artwork used only by the pink design.
+export const hero: ImageSourcePropType = require('../../assets/images-pink/hero.png');
+export const loginArt: ImageSourcePropType = require('../../assets/images-pink/login.png');
+export const offerArt: ImageSourcePropType = require('../../assets/images-pink/offer.png');
+export const serviceImages: Record<string, ImageSourcePropType> = {
+  cut: require('../../assets/images-pink/service-cut.png'),
+  colour: require('../../assets/images-pink/service-colour.png'),
+  keratin: require('../../assets/images-pink/service-keratin.png'),
+  facial: require('../../assets/images-pink/service-facial.png'),
+  manicure: require('../../assets/images-pink/service-manicure.png'),
+  nailart: require('../../assets/images-pink/service-nailart.png'),
+  bridal: require('../../assets/images-pink/service-bridal.png'),
+  beard: require('../../assets/images-pink/service-beard.png'),
+  menscut: require('../../assets/images-pink/service-menscut.png'),
+  hairspa: require('../../assets/images-pink/service-hairspa.png'),
+  massage: require('../../assets/images-pink/service-massage.png'),
+  conditioning: require('../../assets/images-pink/service-conditioning.png'),
+};

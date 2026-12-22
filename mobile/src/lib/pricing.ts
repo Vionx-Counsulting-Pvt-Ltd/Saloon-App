@@ -56,4 +56,4 @@ export function priceCart(cart: Cart, opts: { promoCode?: string; usePoints: boo
     total: subtotal - discount - pointsUsed,
   };
 }
-export const lkr = (n: number) => `LKR ${n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+export const lkr = (n: number) => `LKR\u00a0${n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;

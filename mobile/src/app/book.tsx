@@ -61,7 +61,7 @@ export default function Book() {
           const on = p.id === stylist;
           return (
             <Pressable key={p.id} accessibilityRole="button" accessibilityLabel={`${p.name}, ${p.role}`} accessibilityState={{ selected: on }} onPress={() => setStylist(p.id)} style={{ width: 80, alignItems: 'center', gap: 3 }}>
-              <View style={{ borderWidth: 2.5, borderColor: on ? c.accent : 'transparent', borderRadius: 36, padding: 2 }}>
+              <View style={{ borderWidth: 2.5, borderColor: on ? c.pick : 'transparent', borderRadius: 36, padding: 2 }}>
                 {portraits[p.id] ? <Image source={portraits[p.id]} style={{ width: 58, height: 58, borderRadius: 29 }} /> : <View style={{ width: 58, height: 58, borderRadius: 29, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center' }}><Icon name="star" color={c.accentLight} /></View>}
               </View>
               <T w="semi" size={12}>{p.name}</T><Muted size={10}>{p.role}</Muted>

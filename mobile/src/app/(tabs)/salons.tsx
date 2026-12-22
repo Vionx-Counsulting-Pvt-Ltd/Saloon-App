@@ -1,13 +1,14 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, TextInput, View } from 'react-native';
+import { RoseExplore } from '@/components/rose/RoseExplore';
 import { Chip, Empty, Icon, Muted, SalonCard, Screen, s } from '@/components/ui';
 import { getService, salons, type Tier } from '@/lib/catalog';
-import { c } from '@/lib/theme';
+import { c, isPink } from '@/lib/theme';
 
 const TIERS: (Tier | 'All')[] = ['All', 'VIP', 'Premier', 'Standard'];
 
-export default function Salons() {
+function Salons() {
   const { category } = useLocalSearchParams<{ category?: string }>();
   const [query, setQuery] = useState('');
   const [tier, setTier] = useState<Tier | 'All'>('All');
@@ -38,3 +39,5 @@ export default function Salons() {
     </Screen>
   );
 }
+
+export default isPink ? RoseExplore : Salons;

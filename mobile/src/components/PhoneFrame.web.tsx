@@ -3,12 +3,13 @@ import { usePathname } from 'expo-router';
 import { useEffect, type ReactNode } from 'react';
 import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaInsetsContext, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { c, f, shade } from '@/lib/theme';
+import { c, f, isPink, lightStatus, shade } from '@/lib/theme';
 
 // iPhone screen size and safe areas, in points.
 const W = 393;
 const H = 852;
 const BEZEL = 12;
+const homeBar = isPink ? '#17111F' : c.dark;
 const INSETS = { top: 54, bottom: 30, left: 0, right: 0 };
 
 /**
@@ -21,7 +22,7 @@ export function PhoneFrame({ children }: { children: ReactNode }) {
   const path = usePathname();
   const framed = width >= 700 && height >= 500; // the CSS in public/index.html uses the same limits
   const scale = Math.min(1, (height - 32) / (H + BEZEL * 2));
-  const ink = path === '/login' || path === '/signup' ? c.white : c.dark;
+  const ink = lightStatus(path) ? c.white : homeBar;
   useDragToScroll(framed);
 
   return (
@@ -41,7 +42,7 @@ export function PhoneFrame({ children }: { children: ReactNode }) {
                   </View>
                 </View>
                 <View style={styles.island} />
-                <View style={styles.homeBar} />
+                <View style={[styles.homeBar, path === '/welcome' && { backgroundColor: c.white }]} />
               </View>
             )}
           </View>
@@ -101,5 +102,5 @@ const styles = StyleSheet.create({
   screen: { width: W, height: H, borderRadius: 54, overflow: 'hidden', backgroundColor: c.bg },
   status: { position: 'absolute', top: 17, left: 48, right: 28, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   island: { position: 'absolute', top: 11, left: (W - 120) / 2, width: 120, height: 35, borderRadius: 18, backgroundColor: '#17111F' },
-  homeBar: { position: 'absolute', bottom: 8, left: (W - 136) / 2, width: 136, height: 5, borderRadius: 3, backgroundColor: c.dark },
+  homeBar: { position: 'absolute', bottom: 8, left: (W - 136) / 2, width: 136, height: 5, borderRadius: 3, backgroundColor: homeBar },
 });

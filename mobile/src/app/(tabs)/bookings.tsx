@@ -8,20 +8,28 @@ import { lkr } from '@/lib/pricing';
 import { bookingStart, canChange, dayParts, formatDay, formatTime, isPast } from '@/lib/schedule';
 import { useStore } from '@/lib/store';
 import type { Booking } from '@/lib/types';
-import { c } from '@/lib/theme';
+import { c, isPink } from '@/lib/theme';
+
+const TITLE = isPink ? 'My appointments' : 'My bookings';
 
 const names = (b: Booking) => b.serviceIds.map((id) => getService(id).name).join(' + ');
 
 export default function Bookings() {
   const { data, signedIn } = useStore();
   const [tab, setTab] = useState<'up' | 'past'>('up');
-  if (!signedIn) return <Screen tab title="My bookings"><SignInPrompt body="Your upcoming and past visits appear here once you log in." /></Screen>;
+  // A new booking brings the Upcoming list back, even if Past was open last.
+  const [count, setCount] = useState(data.bookings.length);
+  if (count !== data.bookings.length) {
+    setCount(data.bookings.length);
+    setTab('up');
+  }
+  if (!signedIn) return <Screen tab title={TITLE}><SignInPrompt body="Your upcoming and past visits appear here once you log in." /></Screen>;
 
   const known = data.bookings.filter((b) => findSalon(b.salonId));
   const upcoming = known.filter((b) => !b.cancelled && !isPast(b)).sort((a, b) => bookingStart(a) - bookingStart(b));
   const past = known.filter((b) => b.cancelled || isPast(b)).sort((a, b) => bookingStart(b) - bookingStart(a));
   return (
-    <Screen tab title="My bookings">
+    <Screen tab title={TITLE}>
       <View style={{ flexDirection: 'row', gap: 8 }}>
         <Chip label={`Upcoming (${upcoming.length})`} on={tab === 'up'} onPress={() => setTab('up')} />
         <Chip label={`Past (${past.length})`} on={tab === 'past'} onPress={() => setTab('past')} />

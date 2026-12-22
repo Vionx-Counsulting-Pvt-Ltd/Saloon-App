@@ -20,7 +20,7 @@ test('totals, promo and points add up', () => {
   const p = priceCart(cart, { promoCode: 'relax', usePoints: true, balance: 600, pastBookings: [] });
   assert.deepEqual([p.subtotal, p.discount, p.pointsUsed, p.total], [4700, 1200, 500, 3000]);
   assert.equal(priceCart(cart, { usePoints: true, balance: 499, pastBookings: [] }).pointsUsed, 0);
-  assert.equal(lkr(1234567), 'LKR 1,234,567');
+  assert.equal(lkr(1234567), 'LKR\u00a01,234,567');
 });
 
 test('promo rules', () => {
