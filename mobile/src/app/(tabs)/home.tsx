@@ -32,11 +32,11 @@ export default function Home() {
         <Icon name="search" size={18} color={c.muted} /><Muted size={15}>Search salons, services…</Muted>
       </Pressable>
       <DarkCard>
-        <T w="bold" size={11} color={c.tealLight} style={{ letterSpacing: 1.5 }}>FEEL BEAUTIFUL</T>
+        <T w="bold" size={11} color={c.accentLight} style={{ letterSpacing: 1.5 }}>FEEL BEAUTIFUL</T>
         <T w="serif" size={22} color={c.white}>Trusted salons, upfront prices</T>
         <View style={s.between}>
           <T size={12} color={c.onDark} style={{ flex: 1 }}>See the full price before you book</T>
-          <Button small kind="teal" label="Book now" onPress={() => router.navigate('/salons')} />
+          <Button small kind="accent" label="Book now" onPress={() => router.navigate('/salons')} />
         </View>
       </DarkCard>
       <View style={{ flexDirection: 'row', gap: 10 }}>
@@ -62,7 +62,7 @@ export default function Home() {
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
         {categories.map((cat) => (
           <Pressable key={cat} accessibilityRole="button" onPress={() => router.navigate({ pathname: '/salons', params: { category: cat } })} style={{ width: '31%', flexGrow: 1, backgroundColor: c.tint, borderRadius: 16, paddingVertical: 12, alignItems: 'center', gap: 3 }}>
-            <T w="semi">{cat}</T><T size={11} color={c.tealText}>from {lkr(cheapest(cat))}</T>
+            <T w="semi">{cat}</T><T size={11} color={c.accentText}>from {lkr(cheapest(cat))}</T>
           </Pressable>
         ))}
       </View>

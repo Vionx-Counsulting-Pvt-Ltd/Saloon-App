@@ -18,7 +18,7 @@ export default function Notifications() {
       {data.notices.map((n) => (
         <Pressable key={n.id} accessibilityRole="button" onPress={() => router.navigate(n.href)}>
           <Card style={{ flexDirection: 'row', gap: 12, padding: 16 }}>
-            <View style={{ width: 8, height: 8, borderRadius: 4, marginTop: 6, backgroundColor: unread.has(n.id) ? c.teal : 'transparent' }} />
+            <View style={{ width: 8, height: 8, borderRadius: 4, marginTop: 6, backgroundColor: unread.has(n.id) ? c.accent : 'transparent' }} />
             <View style={{ flex: 1, gap: 3 }}><T w="semi">{n.title}</T><Muted>{n.body}</Muted></View>
             <Muted size={11}>{formatDay(dateKey(new Date(n.at)))}</Muted>
           </Card>

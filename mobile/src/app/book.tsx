@@ -47,8 +47,8 @@ export default function Book() {
         {salon.serviceIds.map(getService).map((x) => {
           const on = picked.includes(x.id);
           return (
-            <Pressable key={x.id} accessibilityRole="checkbox" accessibilityLabel={x.name} accessibilityState={{ checked: on }} aria-checked={on} onPress={() => toggle(x.id)} style={[s.card, s.row, { padding: 14, borderWidth: 1.5, borderColor: on ? c.purple : c.line }]}>
-              <View style={{ width: 22, height: 22, borderRadius: 7, borderWidth: 1.5, borderColor: on ? c.purple : '#C3B8D3', backgroundColor: on ? c.purple : c.white, alignItems: 'center', justifyContent: 'center' }}>{on && <Icon name="checkmark" size={15} color={c.white} />}</View>
+            <Pressable key={x.id} accessibilityRole="checkbox" accessibilityLabel={x.name} accessibilityState={{ checked: on }} aria-checked={on} onPress={() => toggle(x.id)} style={[s.card, s.row, { padding: 14, borderWidth: 1.5, borderColor: on ? c.primary : c.line }]}>
+              <View style={{ width: 22, height: 22, borderRadius: 7, borderWidth: 1.5, borderColor: on ? c.primary : c.control, backgroundColor: on ? c.primary : c.white, alignItems: 'center', justifyContent: 'center' }}>{on && <Icon name="checkmark" size={15} color={c.white} />}</View>
               <View style={{ flex: 1 }}><T w="semi">{x.addOn ? `Add-on: ${x.name.toLowerCase()}` : x.name}</T><Muted size={12}>{formatMinutes(x.minutes)}</Muted></View>
               <T w="semi" size={13}>{lkr(x.price)}</T>
             </Pressable>
@@ -61,8 +61,8 @@ export default function Book() {
           const on = p.id === stylist;
           return (
             <Pressable key={p.id} accessibilityRole="button" accessibilityLabel={`${p.name}, ${p.role}`} accessibilityState={{ selected: on }} onPress={() => setStylist(p.id)} style={{ width: 80, alignItems: 'center', gap: 3 }}>
-              <View style={{ borderWidth: 2.5, borderColor: on ? c.teal : 'transparent', borderRadius: 36, padding: 2 }}>
-                {portraits[p.id] ? <Image source={portraits[p.id]} style={{ width: 58, height: 58, borderRadius: 29 }} /> : <View style={{ width: 58, height: 58, borderRadius: 29, backgroundColor: c.purple, alignItems: 'center', justifyContent: 'center' }}><Icon name="star" color={c.tealLight} /></View>}
+              <View style={{ borderWidth: 2.5, borderColor: on ? c.accent : 'transparent', borderRadius: 36, padding: 2 }}>
+                {portraits[p.id] ? <Image source={portraits[p.id]} style={{ width: 58, height: 58, borderRadius: 29 }} /> : <View style={{ width: 58, height: 58, borderRadius: 29, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center' }}><Icon name="star" color={c.accentLight} /></View>}
               </View>
               <T w="semi" size={12}>{p.name}</T><Muted size={10}>{p.role}</Muted>
             </Pressable>
@@ -74,7 +74,7 @@ export default function Book() {
       <DateTimePicker date={date} time={time} slots={slots} onDate={setDate} onTime={setTime} />
       <Card style={[s.between, { padding: 16 }]}>
         <View style={{ flex: 1 }}><T w="semi">Reserve parking</T><Muted size={12}>Free with your booking</Muted></View>
-        <Switch accessibilityLabel="Reserve parking" value={parking} onValueChange={setParking} trackColor={{ true: c.purple, false: '#C3B8D3' }} thumbColor={c.white} />
+        <Switch accessibilityLabel="Reserve parking" value={parking} onValueChange={setParking} trackColor={{ true: c.primary, false: c.control }} thumbColor={c.white} />
       </Card>
     </Screen>
   );

@@ -53,3 +53,7 @@ npm run lint
 The browser version is hosted on GitHub Pages from the `gh-pages` branch: https://vionx-counsulting-pvt-ltd.github.io/Saloon-App/
 
 To update it, run `npm run build:pages`, then replace the contents of the `gh-pages` branch with `dist-pages/`. Keep the empty `.nojekyll` file, and copy `index.html` to `404.html` so links to inner pages work.
+
+### Pink version
+
+A pink colour option is hosted at https://vionx-counsulting-pvt-ltd.github.io/Saloon-App/pink/. Colours for both versions are in `src/lib/theme.ts`; pink pictures are in `assets/images-pink`. Build it with `npm run build:pages-pink` after `build:pages`; it goes into `dist-pages/pink`. In the hosted copy, `404.html` also sends reloaded `/pink/...` pages back to the pink app.

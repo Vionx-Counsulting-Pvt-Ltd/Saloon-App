@@ -57,19 +57,19 @@ export default function Pay() {
           <Button small kind="outline" label="Apply" disabled={!code.trim()} onPress={apply} style={{ height: 48 }} />
         </View>
         {error && <ErrorText>{error}</ErrorText>}
-        {promoCode && !price.promoError && <T w="medium" size={13} color={c.tealText}>{promoCode} applied · you save {lkr(price.discount)}</T>}
+        {promoCode && !price.promoError && <T w="medium" size={13} color={c.accentText}>{promoCode} applied · you save {lkr(price.discount)}</T>}
       </View>
       <Card style={[s.between, { padding: 16 }]}>
         <View style={{ flex: 1 }}><T w="semi">Use {POINTS_BLOCK} loyalty points</T><Muted size={12}>{balance >= POINTS_BLOCK ? `Saves ${lkr(POINTS_BLOCK)} · you have ${balance}` : `You have ${balance} points`}</Muted></View>
-        <Switch accessibilityLabel="Use loyalty points" value={usePoints && price.canUsePoints} disabled={!price.canUsePoints} onValueChange={setUsePoints} trackColor={{ true: c.purple, false: '#C3B8D3' }} thumbColor={c.white} />
+        <Switch accessibilityLabel="Use loyalty points" value={usePoints && price.canUsePoints} disabled={!price.canUsePoints} onValueChange={setUsePoints} trackColor={{ true: c.primary, false: c.control }} thumbColor={c.white} />
       </Card>
       <H2>Pay with</H2>
       <View accessibilityRole="radiogroup" style={{ gap: 10 }}>
         {METHODS.map((m) => {
           const on = payment === m.id;
           return (
-            <Pressable key={m.id} accessibilityRole="radio" accessibilityLabel={m.name} accessibilityState={{ checked: on }} aria-checked={on} onPress={() => setPayment(m.id)} style={[s.card, s.row, { padding: 14, borderWidth: 1.5, borderColor: on ? c.purple : c.line }]}>
-              <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: on ? 6 : 1.5, borderColor: on ? c.purple : '#C3B8D3' }} />
+            <Pressable key={m.id} accessibilityRole="radio" accessibilityLabel={m.name} accessibilityState={{ checked: on }} aria-checked={on} onPress={() => setPayment(m.id)} style={[s.card, s.row, { padding: 14, borderWidth: 1.5, borderColor: on ? c.primary : c.line }]}>
+              <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: on ? 6 : 1.5, borderColor: on ? c.primary : c.control }} />
               <View style={{ flex: 1 }}><T w="semi">{m.name}</T><Muted size={12}>{m.sub}</Muted></View>
             </Pressable>
           );

@@ -8,17 +8,17 @@ import type { Salon, Tier } from '@/lib/catalog';
 import { salonImages } from '@/lib/images';
 import { nextFree } from '@/lib/schedule';
 import { useStore } from '@/lib/store';
-import { MAX_WIDTH, c, f, shadow } from '@/lib/theme';
+import { MAX_WIDTH, c, f, shade, shadow } from '@/lib/theme';
 
 export type IconName = ComponentProps<typeof Ionicons>['name'];
-export const Icon = ({ name, size = 20, color = c.purple }: { name: IconName; size?: number; color?: string }) => <Ionicons name={name} size={size} color={color} />;
+export const Icon = ({ name, size = 20, color = c.primary }: { name: IconName; size?: number; color?: string }) => <Ionicons name={name} size={size} color={color} />;
 
-export function T({ size = 14, w = 'body', color = c.purple, style, children, lines }: { size?: number; w?: keyof typeof f; color?: string; style?: StyleProp<TextStyle>; children: ReactNode; lines?: number }) {
+export function T({ size = 14, w = 'body', color = c.ink, style, children, lines }: { size?: number; w?: keyof typeof f; color?: string; style?: StyleProp<TextStyle>; children: ReactNode; lines?: number }) {
   return <Text numberOfLines={lines} style={[{ fontFamily: f[w], fontSize: size, color }, style]}>{children}</Text>;
 }
 export const Muted = ({ size = 13, children, style }: { size?: number; children: ReactNode; style?: StyleProp<TextStyle> }) => <T size={size} color={c.muted} style={style}>{children}</T>;
 export const H2 = ({ children, right }: { children: ReactNode; right?: ReactNode }) => (
-  <View style={[s.between, { marginTop: 4 }]}><Text accessibilityRole="header" style={{ fontFamily: f.serif, fontSize: 19, color: c.purple }}>{children}</Text>{right}</View>
+  <View style={[s.between, { marginTop: 4 }]}><Text accessibilityRole="header" style={{ fontFamily: f.serif, fontSize: 19, color: c.ink }}>{children}</Text>{right}</View>
 );
 
 export function goBack() {
@@ -38,7 +38,7 @@ export function Screen({ title, back, tab, footer, hero, children }: { title?: s
             {title && (
               <View style={s.row}>
                 {back && <IconButton icon="chevron-back" label="Back" onPress={goBack} />}
-                <Text accessibilityRole="header" style={{ fontFamily: f.serif, fontSize: 26, color: c.purple, flex: 1 }}>{title}</Text>
+                <Text accessibilityRole="header" style={{ fontFamily: f.serif, fontSize: 26, color: c.ink, flex: 1 }}>{title}</Text>
               </View>
             )}
             {children}
@@ -52,15 +52,15 @@ export function Screen({ title, back, tab, footer, hero, children }: { title?: s
 
 export const Card = ({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) => <View style={[s.card, style]}>{children}</View>;
 export const DarkCard = ({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) => (
-  <LinearGradient colors={[c.mid, c.deep]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[{ borderRadius: 24, padding: 20, gap: 10, boxShadow: '0 18px 36px rgba(51,25,90,0.28)' }, style]}>{children}</LinearGradient>
+  <LinearGradient colors={[c.mid, c.dark]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[{ borderRadius: 24, padding: 20, gap: 10, boxShadow: `0 18px 36px ${shade(0.28)}` }, style]}>{children}</LinearGradient>
 );
 
-type ButtonKind = 'primary' | 'outline' | 'teal' | 'danger';
+type ButtonKind = 'primary' | 'outline' | 'accent' | 'danger';
 export function Button({ label, onPress, kind = 'primary', small, disabled, style }: { label: string; onPress: () => void; kind?: ButtonKind; small?: boolean; disabled?: boolean; style?: StyleProp<ViewStyle> }) {
   const look = {
-    primary: { bg: c.purple, fg: c.white, border: c.purple },
-    teal: { bg: c.teal, fg: c.deep, border: c.teal },
-    outline: { bg: c.white, fg: c.purple, border: c.purple },
+    primary: { bg: c.primary, fg: c.white, border: c.primary },
+    accent: { bg: c.accent, fg: c.dark, border: c.accent },
+    outline: { bg: c.white, fg: c.primary, border: c.primary },
     danger: { bg: c.white, fg: c.red, border: c.border },
   }[kind];
   return (
@@ -77,15 +77,15 @@ export const IconButton = ({ icon, label, onPress, dot }: { icon: IconName; labe
   </Pressable>
 );
 export const TextLink = ({ label, onPress }: { label: string; onPress: () => void }) => (
-  <Pressable accessibilityRole="link" onPress={onPress} hitSlop={12}><T w="semi" size={13} color={c.tealText}>{label}</T></Pressable>
+  <Pressable accessibilityRole="link" onPress={onPress} hitSlop={12}><T w="semi" size={13} color={c.accentText}>{label}</T></Pressable>
 );
 export const Chip = ({ label, on, onPress }: { label: string; on: boolean; onPress: () => void }) => (
-  <Pressable accessibilityRole="button" accessibilityState={{ selected: on }} onPress={onPress} style={[s.chip, on && { backgroundColor: c.purple, borderColor: c.purple }]}>
-    <T w="semi" size={13} color={on ? c.white : c.purple}>{label}</T>
+  <Pressable accessibilityRole="button" accessibilityState={{ selected: on }} onPress={onPress} style={[s.chip, on && { backgroundColor: c.primary, borderColor: c.primary }]}>
+    <T w="semi" size={13} color={on ? c.white : c.ink}>{label}</T>
   </Pressable>
 );
 export const Pill = ({ label, tone = 'info' }: { label: string; tone?: 'info' | 'ok' | 'bad' | 'dark' }) => {
-  const [bg, fg] = { info: [c.tint, c.purple], ok: [c.greenBg, c.green], bad: [c.redBg, c.red], dark: [c.purple, c.tealLight] }[tone];
+  const [bg, fg] = { info: [c.tint, c.primary], ok: [c.greenBg, c.green], bad: [c.redBg, c.red], dark: [c.primary, c.accentLight] }[tone];
   return <View style={{ backgroundColor: bg, borderRadius: 10, paddingHorizontal: 9, paddingVertical: 3, alignSelf: 'flex-start' }}><T w="bold" size={11} color={fg}>{label}</T></View>;
 };
 export const TierPill = ({ tier }: { tier: Tier }) => <Pill label={tier.toUpperCase()} tone={tier === 'VIP' ? 'dark' : 'info'} />;
@@ -126,14 +126,14 @@ export function Field({ label, error, secure, ...input }: { label: string; error
 export const ErrorText = ({ children }: { children: ReactNode }) => <Text accessibilityRole="alert" style={{ fontFamily: f.medium, fontSize: 13, color: c.red }}>{children}</Text>;
 export const Stars = ({ n, size = 14 }: { n: number; size?: number }) => (
   <View accessible accessibilityLabel={`${n} out of 5 stars`} style={{ flexDirection: 'row', gap: 2 }}>
-    {[1, 2, 3, 4, 5].map((i) => <Icon key={i} name={i <= n ? 'star' : 'star-outline'} size={size} color={c.tealText} />)}
+    {[1, 2, 3, 4, 5].map((i) => <Icon key={i} name={i <= n ? 'star' : 'star-outline'} size={size} color={c.accentText} />)}
   </View>
 );
 
 export function Empty({ icon, title, body, action, onPress }: { icon: IconName; title: string; body: string; action?: string; onPress?: () => void }) {
   return (
     <Card style={{ alignItems: 'center', padding: 28, gap: 10 }}>
-      <Icon name={icon} size={34} color={c.tealText} />
+      <Icon name={icon} size={34} color={c.accentText} />
       <T w="semi" size={16} style={{ textAlign: 'center' }}>{title}</T>
       <Muted style={{ textAlign: 'center', lineHeight: 19 }}>{body}</Muted>
       {action && onPress && <Button small label={action} onPress={onPress} />}
@@ -158,7 +158,7 @@ export function SalonCard({ salon }: { salon: Salon }) {
           <T w="semi" size={15} style={{ paddingRight: 44 }}>{salon.name}</T>
           <TierPill tier={salon.tier} />
           <Muted size={12}>★ {salon.rating} ({salon.reviewCount}) · {salon.area} · {salon.km} km</Muted>
-          {free && <T w="semi" size={12} color={c.tealText}>Next free: {free}</T>}
+          {free && <T w="semi" size={12} color={c.accentText}>Next free: {free}</T>}
         </View>
       </Pressable>
       <View style={{ position: 'absolute', right: 8, top: 8 }}><Heart salonId={salon.id} /></View>
@@ -171,12 +171,12 @@ export const s = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   card: { backgroundColor: c.white, borderRadius: 18, borderWidth: 1, borderColor: c.line, ...shadow },
-  footer: { backgroundColor: c.white, borderTopWidth: 1, borderTopColor: c.line, boxShadow: '0 -10px 28px rgba(51,25,90,0.08)' },
+  footer: { backgroundColor: c.white, borderTopWidth: 1, borderTopColor: c.line, boxShadow: `0 -10px 28px ${shade(0.08)}` },
   button: { borderRadius: 26, borderWidth: 1, paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center' },
   iconButton: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: c.border, backgroundColor: c.white, alignItems: 'center', justifyContent: 'center' },
-  dot: { position: 'absolute', top: 10, right: 11, width: 8, height: 8, borderRadius: 4, backgroundColor: c.teal },
+  dot: { position: 'absolute', top: 10, right: 11, width: 8, height: 8, borderRadius: 4, backgroundColor: c.accent },
   chip: { height: 44, paddingHorizontal: 16, borderRadius: 22, borderWidth: 1, borderColor: c.border, backgroundColor: c.white, justifyContent: 'center' },
   listRow: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 56, paddingHorizontal: 16, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: c.line },
   input: { flexDirection: 'row', alignItems: 'center', height: 48, borderRadius: 14, borderWidth: 1, borderColor: c.border, backgroundColor: c.white, overflow: 'hidden' },
-  inputText: { flex: 1, minWidth: 0, height: '100%', paddingHorizontal: 14, fontFamily: f.body, fontSize: 16, color: c.purple, borderRadius: 13, outlineColor: c.purple, outlineOffset: -2 },
+  inputText: { flex: 1, minWidth: 0, height: '100%', paddingHorizontal: 14, fontFamily: f.body, fontSize: 16, color: c.ink, borderRadius: 13, outlineColor: c.primary, outlineOffset: -2 },
 });

@@ -45,7 +45,7 @@ function Upcoming({ b }: { b: Booking }) {
   return (
     <DarkCard style={{ gap: 14 }}>
       <View style={s.row}>
-        <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: c.teal, alignItems: 'center', justifyContent: 'center' }}><Icon name="checkmark" size={22} color={c.deep} /></View>
+        <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: c.accent, alignItems: 'center', justifyContent: 'center' }}><Icon name="checkmark" size={22} color={c.dark} /></View>
         <View style={{ flex: 1 }}><T w="semi" size={16} color={c.white}>{getSalon(b.salonId).name}</T><T size={12} color={c.onDark}>Confirmed · Ref {b.ref}</T></View>
       </View>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
@@ -58,7 +58,7 @@ function Upcoming({ b }: { b: Booking }) {
       {!open && <T size={12} color={c.onDark}>Changes close 3 hours before your visit. Please call the salon.</T>}
       {open && !asking && (
         <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Button small kind="teal" label="Reschedule" style={{ flex: 1 }} onPress={() => router.push({ pathname: '/reschedule/[id]', params: { id: b.id } })} />
+          <Button small kind="accent" label="Reschedule" style={{ flex: 1 }} onPress={() => router.push({ pathname: '/reschedule/[id]', params: { id: b.id } })} />
           <Button small kind="outline" label="Cancel" style={{ flex: 1 }} onPress={() => setAsking(true)} />
         </View>
       )}
@@ -83,7 +83,7 @@ function Past({ b }: { b: Booking }) {
   return (
     <Card style={{ padding: 16, gap: 12 }}>
       <View style={s.row}>
-        <View style={{ width: 50, paddingVertical: 8, borderRadius: 14, backgroundColor: c.tint, alignItems: 'center' }}><T w="bold" size={11} color={c.tealText}>{d.month.toUpperCase()}</T><T w="bold" size={18}>{d.day}</T></View>
+        <View style={{ width: 50, paddingVertical: 8, borderRadius: 14, backgroundColor: c.tint, alignItems: 'center' }}><T w="bold" size={11} color={c.accentText}>{d.month.toUpperCase()}</T><T w="bold" size={18}>{d.day}</T></View>
         <View style={{ flex: 1, gap: 2 }}><T w="semi">{names(b)}</T><Muted size={12}>{getSalon(b.salonId).name} · {lkr(b.total)}</Muted></View>
         <Pill label={b.cancelled ? 'Cancelled' : 'Completed'} tone={b.cancelled ? 'bad' : 'ok'} />
       </View>
@@ -94,7 +94,7 @@ function Past({ b }: { b: Booking }) {
           <View style={{ flexDirection: 'row' }}>
             {[1, 2, 3, 4, 5].map((n) => (
               <Pressable key={n} accessibilityRole="button" accessibilityLabel={`${n} ${n === 1 ? 'star' : 'stars'}`} onPress={() => setStars(n)} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
-                <Icon name={n <= stars ? 'star' : 'star-outline'} size={26} color={c.tealText} />
+                <Icon name={n <= stars ? 'star' : 'star-outline'} size={26} color={c.accentText} />
               </Pressable>
             ))}
           </View>

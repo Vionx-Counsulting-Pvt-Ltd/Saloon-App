@@ -3,7 +3,7 @@ import { usePathname } from 'expo-router';
 import { useEffect, type ReactNode } from 'react';
 import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaInsetsContext, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { c, f } from '@/lib/theme';
+import { c, f, shade } from '@/lib/theme';
 
 // iPhone screen size and safe areas, in points.
 const W = 393;
@@ -21,7 +21,7 @@ export function PhoneFrame({ children }: { children: ReactNode }) {
   const path = usePathname();
   const framed = width >= 700 && height >= 500; // the CSS in public/index.html uses the same limits
   const scale = Math.min(1, (height - 32) / (H + BEZEL * 2));
-  const ink = path === '/login' || path === '/signup' ? c.white : c.deep;
+  const ink = path === '/login' || path === '/signup' ? c.white : c.dark;
   useDragToScroll(framed);
 
   return (
@@ -97,9 +97,9 @@ function useDragToScroll(on: boolean) {
 const styles = StyleSheet.create({
   fill: { flex: 1, width: '100%' },
   page: { alignItems: 'center', justifyContent: 'center', backgroundColor: c.slot },
-  phone: { width: W + BEZEL * 2, height: H + BEZEL * 2, padding: BEZEL, borderRadius: 66, backgroundColor: '#17111F', transformOrigin: 'top left', boxShadow: '0 30px 70px rgba(51,25,90,0.35)' },
+  phone: { width: W + BEZEL * 2, height: H + BEZEL * 2, padding: BEZEL, borderRadius: 66, backgroundColor: '#17111F', transformOrigin: 'top left', boxShadow: `0 30px 70px ${shade(0.35)}` },
   screen: { width: W, height: H, borderRadius: 54, overflow: 'hidden', backgroundColor: c.bg },
   status: { position: 'absolute', top: 17, left: 48, right: 28, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   island: { position: 'absolute', top: 11, left: (W - 120) / 2, width: 120, height: 35, borderRadius: 18, backgroundColor: '#17111F' },
-  homeBar: { position: 'absolute', bottom: 8, left: (W - 136) / 2, width: 136, height: 5, borderRadius: 3, backgroundColor: c.deep },
+  homeBar: { position: 'absolute', bottom: 8, left: (W - 136) / 2, width: 136, height: 5, borderRadius: 3, backgroundColor: c.dark },
 });

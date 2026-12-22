@@ -27,7 +27,7 @@ export default function SalonDetail() {
       <View style={{ gap: 6 }}>
         <View style={s.row}><T w="serif" size={26} style={{ flexShrink: 1 }}>{salon.name}</T><TierPill tier={salon.tier} /></View>
         <Muted>★ {salon.rating} ({salon.reviewCount} reviews) · {salon.area} · {salon.km} km</Muted>
-        <T w="semi" size={13} color={isOpen() ? c.tealText : c.red}>{isOpen() ? 'Open until 8:00 PM' : 'Closed now · opens 9:00 AM'}</T>
+        <T w="semi" size={13} color={isOpen() ? c.accentText : c.red}>{isOpen() ? 'Open until 8:00 PM' : 'Closed now · opens 9:00 AM'}</T>
       </View>
       <Muted size={14} style={{ lineHeight: 21 }}>{salon.about}</Muted>
       <H2>Services</H2>

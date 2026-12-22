@@ -27,7 +27,7 @@ export default function Rewards() {
           </Row>
         ))}
       </Card>
-      {data.redemptions.length > 0 && <Card style={{ flexDirection: 'row', gap: 10, padding: 14, backgroundColor: c.tint }}><Icon name="gift-outline" color={c.tealText} /><T size={13} style={{ flex: 1 }}>Show this screen at the salon to claim: {data.redemptions.map((r) => r.name).join(', ')}</T></Card>}
+      {data.redemptions.length > 0 && <Card style={{ flexDirection: 'row', gap: 10, padding: 14, backgroundColor: c.tint }}><Icon name="gift-outline" color={c.accentText} /><T size={13} style={{ flex: 1 }}>Show this screen at the salon to claim: {data.redemptions.map((r) => r.name).join(', ')}</T></Card>}
       <H2>Points history</H2>
       {l.history.length ? <Card>{l.history.map((h, i) => <Row key={h.id} title={h.label} sub={formatDay(h.date)} value={`${h.points > 0 ? '+' : '–'} ${Math.abs(h.points)}`} last={i === l.history.length - 1} />)}</Card> : <Muted>Points appear here after your first visit.</Muted>}
     </Screen>
