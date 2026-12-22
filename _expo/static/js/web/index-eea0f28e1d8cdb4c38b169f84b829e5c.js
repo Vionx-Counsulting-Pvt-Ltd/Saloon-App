@@ -1,0 +1,1 @@
+__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return s}});var t=r(d[0]),n=r(d[1]),o=r(d[2]),u=r(d[3]);function s(){const{session:s}=(0,n.useStore)();return(0,u.jsx)(t.Redirect,{href:s?'/home':o.isPink?'/welcome':'/login'})}},775,[789,794,788,6]);
