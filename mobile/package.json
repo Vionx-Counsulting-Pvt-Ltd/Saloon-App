@@ -47,8 +47,7 @@
     "test": "node --test src/lib/*.test.ts",
     "build:web": "expo export --platform web",
     "lint": "eslint .",
-    "build:pages": "WEB_BASE_URL=/Saloon-App expo export --platform web --output-dir dist-pages --clear",
-    "build:pages-pink": "EXPO_PUBLIC_THEME=pink WEB_BASE_URL=/Saloon-App/pink expo export --platform web --output-dir dist-pages/pink --clear"
+    "build:pages": "bash scripts/build-pages.sh"
   },
   "private": true
 }

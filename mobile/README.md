@@ -50,10 +50,11 @@ npm run lint
 
 ## Client preview link
 
-The browser version is hosted on GitHub Pages from the `gh-pages` branch: https://vionx-counsulting-pvt-ltd.github.io/Saloon-App/
+The browser version is hosted on GitHub Pages from the `gh-pages` branch:
 
-To update it, run `npm run build:pages`, then replace the contents of the `gh-pages` branch with `dist-pages/`. Keep the empty `.nojekyll` file, and copy `index.html` to `404.html` so links to inner pages work.
+- Main (pink): https://vionx-counsulting-pvt-ltd.github.io/Saloon-App/
+- Earlier purple version: https://vionx-counsulting-pvt-ltd.github.io/Saloon-App/purple/
 
-### Pink version
+To update both, run `npm run build:pages`, then replace the contents of the `gh-pages` branch with `dist-pages/`, including the hidden `.nojekyll` file.
 
-The pink version has its own fonts (Poppins, Rubik), welcome, login, home and explore screens (`src/components/rose`). It is hosted at https://vionx-counsulting-pvt-ltd.github.io/Saloon-App/pink/. Colours for both versions are in `src/lib/theme.ts`; pink pictures are in `assets/images-pink`. Build it with `npm run build:pages-pink` after `build:pages`; it goes into `dist-pages/pink`. In the hosted copy, `404.html` also sends reloaded `/pink/...` pages back to the pink app.
+Colours and fonts for both are in `src/lib/theme.ts`. The pink home, explore, welcome and login screens have their own layouts (`src/components/rose`, `src/app/welcome.tsx`, `src/components/AuthPage.tsx`). To run the purple version locally, set `EXPO_PUBLIC_THEME=purple`.

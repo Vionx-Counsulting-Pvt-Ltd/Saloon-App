@@ -11,8 +11,8 @@ const pink: typeof purple = {
   muted: '#6B6363', onDark: '#FFF1F1', bg: '#FFF8F8', tint: '#FBEBEA', slot: '#F0C2C6', line: '#F6E9E8', border: '#F0DEDD', control: '#D3BDBC',
 };
 
-/** Set EXPO_PUBLIC_THEME=pink when building to get the pink version. */
-export const isPink = process.env.EXPO_PUBLIC_THEME === 'pink';
+/** Pink is the app's design. Set EXPO_PUBLIC_THEME=purple when building to get the earlier purple version. */
+export const isPink = process.env.EXPO_PUBLIC_THEME !== 'purple';
 export const c = isPink ? pink : purple;
 export const shade = (opacity: number) => `rgba(${isPink ? '120,50,54' : '51,25,90'},${opacity})`;
 export const f = isPink

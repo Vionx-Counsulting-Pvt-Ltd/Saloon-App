@@ -2,12 +2,14 @@
 
 A salon booking platform: a customer mobile app and a salon module for the ERP (desktop / admin).
 
-- **`mobile/`** – the working customer app (demo build with sample data). See [mobile/README.md](mobile/README.md) to run it.
+- **`mobile/`** – the working customer app (demo build with sample data). **[Open the app](https://vionx-counsulting-pvt-ltd.github.io/Saloon-App/)**, or see [mobile/README.md](mobile/README.md) to run it.
 - **`design/`** – UI designs for the app and the ERP salon module. The ERP module is design only so far.
 
 All names, prices, figures, offer codes and review text in the screens are sample data. Salon names, addresses and suppliers are bracketed placeholders.
 
 ## Previews
+
+These are the original purple and teal designs. The app now uses the pink design.
 
 ### Customer mobile app
 
