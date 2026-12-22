@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Salon app – Book appointment</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4B2A7B;text-decoration:none}a:hover{color:#33195A}
+button{font-family:Inter,sans-serif}
+.scroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FAF8FC; font-family: Inter, sans-serif; color: #4B2A7B">
+<div class="scroll" style="position: absolute; inset: 0 0 96px 0; overflow-y: auto; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="SalonDetail.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #E2DAEE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4B2A7B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+<div style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0">
+<h1 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700">[Salon name]</h1>
+<span style="font-size: 12px; color: #5E5670"><span style="color: #0E7C74; font-weight: 700">VIP</span> · ★ 4.8 (320 reviews) · 1.2 km</span>
+</div>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700">1. Choose services</h2>
+<sc-for list="{{ services }}" as="s" hint-placeholder-count="4">
+<button onClick="{{ s.toggle }}" aria-pressed="{{ s.on }}" style="{{ s.box }}">
+<span style="{{ s.check }}">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+</span>
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1; text-align: left">
+<span style="font-size: 14px; font-weight: 600">{{ s.name }}</span>
+<span style="font-size: 12px; color: #5E5670">{{ s.meta }}</span>
+</span>
+<span style="font-size: 14px; font-weight: 600">{{ s.priceText }}</span>
+</button>
+</sc-for>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700">2. Choose your stylist</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ stylists }}" as="p" hint-placeholder-count="4">
+<button onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 2px; border: 0; background: transparent; cursor: pointer; color: #4B2A7B">
+<span style="{{ p.ring }}">{{ p.initials }}</span>
+<span style="font-size: 12px; font-weight: 600">{{ p.name }}</span>
+<span style="font-size: 10px; color: #5E5670">{{ p.role }}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700">3. Date &amp; time · December</h2>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="6">
+<button onClick="{{ d.pick }}" aria-pressed="{{ d.on }}" style="{{ d.box }}">
+<span style="font-size: 11px">{{ d.dow }}</span>
+<span style="font-size: 17px; font-weight: 700">{{ d.num }}</span>
+</button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ slots }}" as="t" hint-placeholder-count="8">
+<button onClick="{{ t.pick }}" disabled="{{ t.full }}" aria-pressed="{{ t.on }}" style="{{ t.box }}">{{ t.label }}</button>
+</sc-for>
+</div>
+</section>
+
+<button onClick="{{ toggleParking }}" aria-pressed="{{ parking }}" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #ECE6F3; cursor: pointer; color: #4B2A7B; text-align: left; box-shadow: 0 1px 2px rgba(51,25,90,0.04), 0 10px 28px rgba(51,25,90,0.07)">
+<span style="width: 40px; height: 40px; border-radius: 12px; background: #F1EAF8; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #0E7C74">P</span>
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1">
+<span style="font-size: 14px; font-weight: 600">Reserve parking</span>
+<span style="font-size: 12px; color: #5E5670">Hold a spot for your visit</span>
+</span>
+<span style="{{ switchTrack }}"><span style="{{ switchKnob }}"></span></span>
+</button>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 96px; background: #FFFFFF; border-top: 1px solid #ECE6F3; box-shadow: 0 -10px 28px rgba(51,25,90,0.08); padding: 14px 20px 20px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; color: #5E5670">{{ summary }}</span>
+<span style="font-size: 20px; font-weight: 700">LKR {{ totalText }}</span>
+</div>
+<a href="Payment.dc.html" style="height: 52px; padding: 0 24px; border-radius: 26px; background: #4B2A7B; box-shadow: 0 10px 22px rgba(51,25,90,0.3); color: #FFFFFF; font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 8px">Continue
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7FE0D6" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { sel: { cut: true, spa: true }, stylist: 0, day: 2, slot: 2, parking: true };
+  }
+  renderVals() {
+    const st = this.state;
+    const fmt = (n) => n.toLocaleString('en-US');
+    const svc = [
+      { id: 'cut', name: 'Haircut & blow-dry', meta: '45 min · L\u2019Oréal products', price: 3500 },
+      { id: 'color', name: 'Global hair colour', meta: '2 hr · choose brand', price: 9500 },
+      { id: 'spa', name: 'Add-on: scalp massage', meta: '15 min', price: 1200 },
+      { id: 'facial', name: 'Brightening facial', meta: '60 min', price: 6000 }
+    ];
+    const services = svc.map((s) => {
+      const on = !!st.sel[s.id];
+      return { ...s, on, priceText: fmt(s.price),
+        toggle: () => this.setState({ sel: { ...st.sel, [s.id]: !on } }),
+        box: 'display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;cursor:pointer;color:#4B2A7B;background:#FFFFFF;border:1.5px solid ' + (on ? '#4B2A7B' : '#ECE6F3'),
+        check: 'width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;' + (on ? 'background:#4B2A7B' : 'background:#FFFFFF;border:1.5px solid #C3B8D3') };
+    });
+    const ppl = [['Any', 'First free', '★'], ['Dilani', 'Hair expert', 'DP'], ['Kasun', 'Colour', 'KF'], ['Ruwani', 'Skin', 'RS']];
+    const stylists = ppl.map((x, i) => {
+      const on = st.stylist === i;
+      return { name: x[0], role: x[1], initials: x[2], on, pick: () => this.setState({ stylist: i }),
+        ring: 'width:56px;height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;' + (on ? 'background:#4B2A7B;color:#7FE0D6;box-shadow:0 0 0 3px #FAF8FC,0 0 0 5px #2EC4B6' : 'background:#F1EAF8;color:#4B2A7B') };
+    });
+    const dows = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const days = dows.map((w, i) => {
+      const on = st.day === i;
+      return { dow: w, num: 21 + i, on, pick: () => this.setState({ day: i }),
+        box: 'display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;min-height:56px;border-radius:14px;cursor:pointer;' + (on ? 'background:#4B2A7B;color:#FFFFFF;border:1px solid #4B2A7B' : 'background:#FFFFFF;color:#4B2A7B;border:1px solid #ECE6F3') };
+    });
+    const times = ['9:00', '10:00', '10:30', '11:30', '1:00', '2:30', '4:00', '5:30'];
+    const fullSet = { 1: true, 5: true };
+    const slots = times.map((t, i) => {
+      const on = st.slot === i, full = !!fullSet[i];
+      return { label: t, on, full, pick: () => this.setState({ slot: i }),
+        box: 'height:44px;border-radius:12px;font-size:13px;font-weight:600;cursor:' + (full ? 'not-allowed' : 'pointer') + ';' + (full ? 'background:#F1EEF5;color:#8A8F9C;border:1px dashed #D3CAE0;text-decoration:line-through' : on ? 'background:#2EC4B6;color:#4B2A7B;border:1px solid #2EC4B6' : 'background:#FFFFFF;color:#4B2A7B;border:1px solid #ECE6F3') };
+    });
+    const total = svc.reduce((a, s) => a + (st.sel[s.id] ? s.price : 0), 0);
+    const count = svc.filter((s) => st.sel[s.id]).length;
+    return {
+      services, stylists, days, slots,
+      parking: st.parking,
+      toggleParking: () => this.setState({ parking: !st.parking }),
+      switchTrack: 'width:46px;height:28px;border-radius:14px;position:relative;flex-shrink:0;background:' + (st.parking ? '#4B2A7B' : '#D3CAE0'),
+      switchKnob: 'position:absolute;top:3px;width:22px;height:22px;border-radius:11px;background:#FFFFFF;left:' + (st.parking ? '21px' : '3px'),
+      totalText: fmt(total),
+      summary: count + ' service' + (count === 1 ? '' : 's') + ' · ' + dows[st.day] + ' ' + (21 + st.day) + ' · ' + times[st.slot]
+    };
+  }
+}
+</script>
+</body>
+</html>

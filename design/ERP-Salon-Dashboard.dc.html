@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ERP – Salon module dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4B2A7B;text-decoration:none}a:hover{color:#33195A}
+.nav a:hover{background:rgba(255,255,255,0.08)}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{padding:12px 14px;border-bottom:1px solid #ECE6F3;text-align:left;font-size:13px}
+.t thead th{font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:#5E5670;font-weight:600;background:#FBF9FD}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="min-height: 960px; display: flex; flex-wrap: wrap; background: #F6F4FA; font-family: Inter, sans-serif; color: #4B2A7B">
+
+<aside class="nav" style="flex: 1 1 240px; max-width: 260px; background: #33195A; color: #FFFFFF; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px 20px">
+<span style="width: 36px; height: 36px; border-radius: 10px; background: #2EC4B6; color: #4B2A7B; font-weight: 700; display: flex; align-items: center; justify-content: center">E</span>
+<span style="display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 15px">[Your ERP]</span><span style="font-size: 11px; color: #D9CCEC">Salon module</span></span>
+</div>
+<span style="font-size: 10px; letter-spacing: 1.2px; color: #BFAEDB; padding: 8px 10px 4px">SALON</span>
+<a href="ERP-Salon-Dashboard.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(46,196,182,0.18); color: #7FE0D6; font-size: 14px; font-weight: 600">Dashboard</a>
+<a href="ERP-Appointments.dc.html" style="padding: 10px 12px; border-radius: 10px; color: #EDE6F7; font-size: 14px">Appointments &amp; calendar</a>
+<a href="ERP-Customers.dc.html" style="padding: 10px 12px; border-radius: 10px; color: #EDE6F7; font-size: 14px">Customers &amp; loyalty</a>
+<a href="ERP-Services.dc.html" style="padding: 10px 12px; border-radius: 10px; color: #EDE6F7; font-size: 14px">Services &amp; pricing</a>
+<a href="ERP-Staff.dc.html" style="padding: 10px 12px; border-radius: 10px; color: #EDE6F7; font-size: 14px">Staff &amp; commissions</a>
+<a href="ERP-Inventory.dc.html" style="padding: 10px 12px; border-radius: 10px; color: #EDE6F7; font-size: 14px">Inventory</a>
+<a href="ERP-Marketing.dc.html" style="padding: 10px 12px; border-radius: 10px; color: #EDE6F7; font-size: 14px">Offers &amp; marketing</a>
+<a href="ERP-Reviews.dc.html" style="padding: 10px 12px; border-radius: 10px; color: #EDE6F7; font-size: 14px">Reviews &amp; tiers</a>
+<span style="font-size: 10px; letter-spacing: 1.2px; color: #BFAEDB; padding: 16px 10px 4px">LINKED ERP MODULES</span>
+<a href="#" style="padding: 10px 12px; border-radius: 10px; color: #EDE6F7; font-size: 14px">Finance &amp; GL</a>
+<a href="#" style="padding: 10px 12px; border-radius: 10px; color: #EDE6F7; font-size: 14px">HR &amp; payroll</a>
+<a href="#" style="padding: 10px 12px; border-radius: 10px; color: #EDE6F7; font-size: 14px">Reports</a>
+<a href="#" style="padding: 10px 12px; border-radius: 10px; color: #EDE6F7; font-size: 14px">Settings</a>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700">Good morning, Manager</h1>
+<span style="font-size: 14px; color: #5E5670">Monday 21 December · All branches</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<label style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E2DAEE; font-size: 13px; color: #5E5670">Branch
+<select style="border: 0; background: transparent; font: 600 14px Inter, sans-serif; color: #4B2A7B"><option>All branches</option><option>Colombo 07</option><option>Nugegoda</option></select></label>
+<button style="height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #4B2A7B; color: #FFFFFF; font: 600 14px Inter, sans-serif; cursor: pointer">+ New appointment</button>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border-radius: 16px; border: 1px solid #ECE6F3; padding: 18px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 2px rgba(51,25,90,0.04), 0 10px 28px rgba(51,25,90,0.07)">
+<span style="font-size: 13px; color: #5E5670">Revenue today</span><span style="font-size: 26px; font-weight: 700">LKR 248,500</span><span style="font-size: 12px; color: #1F5A2E; font-weight: 600">▲ 12% vs last Monday</span></div>
+<div style="background: #FFFFFF; border-radius: 16px; border: 1px solid #ECE6F3; padding: 18px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 2px rgba(51,25,90,0.04), 0 10px 28px rgba(51,25,90,0.07)">
+<span style="font-size: 13px; color: #5E5670">Appointments today</span><span style="font-size: 26px; font-weight: 700">64</span><span style="font-size: 12px; color: #5E5670">48 app · 16 walk-in</span></div>
+<div style="background: #FFFFFF; border-radius: 16px; border: 1px solid #ECE6F3; padding: 18px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 2px rgba(51,25,90,0.04), 0 10px 28px rgba(51,25,90,0.07)">
+<span style="font-size: 13px; color: #5E5670">New clients</span><span style="font-size: 26px; font-weight: 700">18</span><span style="font-size: 12px; color: #1F5A2E; font-weight: 600">▲ 5 this week</span></div>
+<div style="background: #FFFFFF; border-radius: 16px; border: 1px solid #ECE6F3; padding: 18px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 2px rgba(51,25,90,0.04), 0 10px 28px rgba(51,25,90,0.07)">
+<span style="font-size: 13px; color: #5E5670">Chair occupancy</span><span style="font-size: 26px; font-weight: 700">82%</span>
+<div style="height: 6px; border-radius: 3px; background: #EEE9F4"><div style="width: 82%; height: 6px; border-radius: 3px; background: #2EC4B6"></div></div></div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px">
+<section style="background: #FFFFFF; border-radius: 16px; border: 1px solid #ECE6F3; padding: 20px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 1px 2px rgba(51,25,90,0.04), 0 10px 28px rgba(51,25,90,0.07)">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700">Revenue · last 7 days</h2><span style="font-size: 12px; color: #5E5670">LKR thousands</span></div>
+<div style="height: 180px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; align-items: end; border-bottom: 1px solid #E2DAEE">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="font-size: 11px; color: #5E5670">182</span><div style="width: 100%; height: 110px; border-radius: 6px 6px 0 0; background: #D5C8E8"></div></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="font-size: 11px; color: #5E5670">165</span><div style="width: 100%; height: 100px; border-radius: 6px 6px 0 0; background: #D5C8E8"></div></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="font-size: 11px; color: #5E5670">201</span><div style="width: 100%; height: 122px; border-radius: 6px 6px 0 0; background: #D5C8E8"></div></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="font-size: 11px; color: #5E5670">214</span><div style="width: 100%; height: 130px; border-radius: 6px 6px 0 0; background: #D5C8E8"></div></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="font-size: 11px; color: #5E5670">236</span><div style="width: 100%; height: 143px; border-radius: 6px 6px 0 0; background: #D5C8E8"></div></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="font-size: 11px; color: #5E5670">252</span><div style="width: 100%; height: 152px; border-radius: 6px 6px 0 0; background: #D5C8E8"></div></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="font-size: 11px; font-weight: 700">249</span><div style="width: 100%; height: 150px; border-radius: 6px 6px 0 0; background: #4B2A7B"></div></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; font-size: 11px; color: #5E5670; text-align: center; margin-top: -8px">
+<span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span><span style="font-weight: 700; color: #4B2A7B">Today</span></div>
+</section>
+
+<section style="background: #FFFFFF; border-radius: 16px; border: 1px solid #ECE6F3; padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 1px 2px rgba(51,25,90,0.04), 0 10px 28px rgba(51,25,90,0.07)">
+<h2 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700">Top services · this month</h2>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span>Haircut &amp; styling</span><span style="font-weight: 600">LKR 1.42M</span></div><div style="height: 8px; border-radius: 4px; background: #EEE9F4"><div style="width: 92%; height: 8px; border-radius: 4px; background: #4B2A7B"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span>Hair colour</span><span style="font-weight: 600">LKR 1.10M</span></div><div style="height: 8px; border-radius: 4px; background: #EEE9F4"><div style="width: 72%; height: 8px; border-radius: 4px; background: #4B2A7B"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span>Bridal packages</span><span style="font-weight: 600">LKR 0.86M</span></div><div style="height: 8px; border-radius: 4px; background: #EEE9F4"><div style="width: 56%; height: 8px; border-radius: 4px; background: #4B2A7B"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span>Facials</span><span style="font-weight: 600">LKR 0.64M</span></div><div style="height: 8px; border-radius: 4px; background: #EEE9F4"><div style="width: 42%; height: 8px; border-radius: 4px; background: #4B2A7B"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span>Nails</span><span style="font-weight: 600">LKR 0.41M</span></div><div style="height: 8px; border-radius: 4px; background: #EEE9F4"><div style="width: 27%; height: 8px; border-radius: 4px; background: #4B2A7B"></div></div></div>
+</section>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<section style="flex: 3 1 560px; min-width: 0; background: #FFFFFF; border-radius: 16px; border: 1px solid #ECE6F3; overflow: hidden; box-shadow: 0 1px 2px rgba(51,25,90,0.04), 0 10px 28px rgba(51,25,90,0.07)">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 18px 20px">
+<h2 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700">Today’s appointments</h2>
+<a href="ERP-Appointments.dc.html" style="font-size: 13px; font-weight: 600; color: #0E7C74">Open calendar</a></div>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 620px">
+<thead><tr><th scope="col" style="width: 11%">Time</th><th scope="col" style="width: 20%">Client</th><th scope="col" style="width: 25%">Service</th><th scope="col" style="width: 14%">Stylist</th><th scope="col" style="width: 15%">Status</th><th scope="col" style="width: 15%; text-align: right">Amount</th></tr></thead>
+<tbody>
+<tr><td>09:00</td><th scope="row" style="font-weight: 600">Nimali P.</th><td>Haircut &amp; blow-dry</td><td>Dilani</td><td><span style="padding: 3px 10px; border-radius: 10px; background: #E6EEE6; color: #1F5A2E; font-size: 12px; font-weight: 600">Completed</span></td><td style="text-align: right">3,500</td></tr>
+<tr><td>10:00</td><th scope="row" style="font-weight: 600">Sachini R.</th><td>Global colour</td><td>Kasun</td><td><span style="padding: 3px 10px; border-radius: 10px; background: #E6DDF2; color: #4B2A7B; font-size: 12px; font-weight: 600">In chair</span></td><td style="text-align: right">9,500</td></tr>
+<tr><td>10:30</td><th scope="row" style="font-weight: 600">Amaya F.</th><td>Haircut + scalp massage</td><td>Any</td><td><span style="padding: 3px 10px; border-radius: 10px; background: #EEE4F8; color: #5B2E8A; font-size: 12px; font-weight: 600">Checked in</span></td><td style="text-align: right">4,700</td></tr>
+<tr><td>11:30</td><th scope="row" style="font-weight: 600">Tharushi K.</th><td>Bridal trial</td><td>Ruwani</td><td><span style="padding: 3px 10px; border-radius: 10px; background: #EEE9F4; color: #5E5670; font-size: 12px; font-weight: 600; white-space: nowrap">Booked · app</span></td><td style="text-align: right">15,000</td></tr>
+<tr><td>13:00</td><th scope="row" style="font-weight: 600">Walk-in</th><td>Beard trim</td><td>Kasun</td><td><span style="padding: 3px 10px; border-radius: 10px; background: #EEE9F4; color: #5E5670; font-size: 12px; font-weight: 600; white-space: nowrap">Booked · desk</span></td><td style="text-align: right">1,500</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section style="background: #FFFFFF; border-radius: 16px; border: 1px solid #ECE6F3; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 1px 2px rgba(51,25,90,0.04), 0 10px 28px rgba(51,25,90,0.07)">
+<h2 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700">Low stock</h2>
+<div style="display: flex; justify-content: space-between; font-size: 13px"><span>Keratin shampoo 1L</span><span style="color: #9A2A1C; font-weight: 600">2 left</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 13px"><span>Hair colour 6.0</span><span style="color: #9A2A1C; font-weight: 600">3 left</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 13px"><span>Face mask sheets</span><span style="color: #5B2E8A; font-weight: 600">8 left</span></div>
+<button style="height: 40px; border-radius: 10px; border: 1px solid #E2DAEE; background: #FFFFFF; font: 600 13px Inter, sans-serif; color: #4B2A7B; cursor: pointer">Raise purchase order</button>
+</section>
+<section style="background: #FFFFFF; border-radius: 16px; border: 1px solid #ECE6F3; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 1px 2px rgba(51,25,90,0.04), 0 10px 28px rgba(51,25,90,0.07)">
+<h2 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700">Staff today</h2>
+<div style="display: flex; justify-content: space-between; font-size: 13px"><span>Dilani · Hair</span><span style="font-weight: 600">9 clients · ★ 4.9</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 13px"><span>Kasun · Colour</span><span style="font-weight: 600">7 clients · ★ 4.7</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 13px"><span>Ruwani · Skin</span><span style="font-weight: 600">6 clients · ★ 4.8</span></div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Salon app – Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4B2A7B;text-decoration:none}a:hover{color:#33195A}
+.rail::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; background: #FAF8FC; font-family: Inter, sans-serif; color: #4B2A7B">
+<div style="padding: 20px 20px 104px; display: flex; flex-direction: column; gap: 20px">
+
+<div style="display: flex; align-items: center; justify-content: space-between">
+<button style="display: flex; align-items: center; gap: 8px; border: 0; background: transparent; padding: 0; min-height: 44px; cursor: pointer; font: inherit; color: inherit; text-align: left">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E7C74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+<span style="display: flex; flex-direction: column">
+<span style="font-size: 11px; color: #5E5670">Near you</span>
+<span style="font-size: 15px; font-weight: 600">Colombo 07 ▾</span>
+</span>
+</button>
+<a href="Notifications.dc.html" aria-label="Notifications" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #E2DAEE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B2A7B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+<span style="position: absolute; top: 10px; right: 11px; width: 8px; height: 8px; border-radius: 4px; background: #2EC4B6"></span>
+</a>
+</div>
+
+<label style="display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E2DAEE">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E5670" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input type="search" aria-label="Search salons or services" placeholder="Search salons, services…" style="border: 0; outline: none; background: transparent; font: 400 15px Inter, sans-serif; color: #4B2A7B; flex: 1; min-width: 0">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4B2A7B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+</label>
+
+<div style="border-radius: 24px; background: linear-gradient(140deg, #54308A 0%, #33195A 100%); box-shadow: 0 18px 36px rgba(51,25,90,0.28); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; right: -80px; top: -90px; width: 170px; height: 170px; border-radius: 85px; border: 1px solid rgba(46,196,182,0.45)"></div>
+<div aria-hidden="true" style="position: absolute; right: -44px; top: -56px; width: 106px; height: 106px; border-radius: 53px; border: 1px solid rgba(46,196,182,0.3)"></div>
+<span style="font-size: 11px; letter-spacing: 1.5px; font-weight: 600; color: #7FE0D6">FEEL BEAUTIFUL</span>
+<span style="font-family: 'Playfair Display', serif; font-size: 22px; line-height: 1.2; color: #FFFFFF">Trusted salons, upfront prices</span>
+<div style="display: flex; align-items: center; justify-content: space-between; margin-top: 4px">
+<span style="font-size: 12px; color: #D9CCEC">No hidden charges · Pay securely</span>
+<a href="Salons.dc.html" style="height: 40px; padding: 0 16px; border-radius: 20px; background: #2EC4B6; color: #4B2A7B; font-weight: 600; font-size: 14px; display: flex; align-items: center">Book now</a>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<a href="Salons.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 2px; border-radius: 16px; background: #FFFFFF; border: 1px solid #ECE6F3; box-shadow: 0 1px 2px rgba(51,25,90,0.04), 0 10px 28px rgba(51,25,90,0.07)">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4B2A7B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/></svg>
+<span style="font-size: 12px; font-weight: 500">Salons</span></a>
+<a href="Salons.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 2px; border-radius: 16px; background: #FFFFFF; border: 1px solid #ECE6F3; box-shadow: 0 1px 2px rgba(51,25,90,0.04), 0 10px 28px rgba(51,25,90,0.07)">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4B2A7B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>
+<span style="font-size: 12px; font-weight: 500">Services</span></a>
+<a href="Offers.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 2px; border-radius: 16px; background: #FFFFFF; border: 1px solid #ECE6F3; box-shadow: 0 1px 2px rgba(51,25,90,0.04), 0 10px 28px rgba(51,25,90,0.07)">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4B2A7B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+<span style="font-size: 12px; font-weight: 500">Offers</span></a>
+<a href="Appointments.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 2px; border-radius: 16px; background: #FFFFFF; border: 1px solid #ECE6F3; box-shadow: 0 1px 2px rgba(51,25,90,0.04), 0 10px 28px rgba(51,25,90,0.07)">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4B2A7B" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+<span style="font-size: 12px; font-weight: 500">Bookings</span></a>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h1 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700">Top rated salons</h1>
+<a href="Salons.dc.html" style="font-size: 13px; color: #0E7C74; font-weight: 600">View all</a>
+</div>
+<div class="rail" style="display: flex; gap: 12px; overflow-x: auto; margin: 0 -20px -24px; padding: 2px 20px 30px">
+<a href="SalonDetail.dc.html" style="flex: 0 0 168px; display: flex; flex-direction: column; border-radius: 16px; background: #FFFFFF; border: 1px solid #ECE6F3; overflow: hidden; box-shadow: 0 1px 2px rgba(51,25,90,0.04), 0 10px 28px rgba(51,25,90,0.07)">
+<div style="position: relative">
+<img src="/_blob/c301a83851d58ed365ad540e721df642" alt="Illustration of a salon interior" style="width: 168px; height: 124px; background: #E6DDF2; object-fit: cover; display: block">
+<span style="position: absolute; left: 8px; top: 8px; padding: 3px 8px; border-radius: 10px; background: #4B2A7B; color: #7FE0D6; font-size: 10px; font-weight: 700; letter-spacing: 0.5px">VIP</span>
+</div>
+<div style="padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 600">[Salon name]</span>
+<span style="font-size: 12px; color: #5E5670">★ 4.8 · Colombo 07</span>
+</div></a>
+<a href="SalonDetail.dc.html" style="flex: 0 0 168px; display: flex; flex-direction: column; border-radius: 16px; background: #FFFFFF; border: 1px solid #ECE6F3; overflow: hidden; box-shadow: 0 1px 2px rgba(51,25,90,0.04), 0 10px 28px rgba(51,25,90,0.07)">
+<div style="position: relative">
+<img src="/_blob/b754d82eaeee2258c3614d4904ce7ade" alt="Illustration of a salon interior" style="width: 168px; height: 124px; background: #E6DDF2; object-fit: cover; display: block">
+<span style="position: absolute; left: 8px; top: 8px; padding: 3px 8px; border-radius: 10px; background: #FFFFFF; color: #4B2A7B; font-size: 10px; font-weight: 700; letter-spacing: 0.5px">PREMIER</span>
+</div>
+<div style="padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 600">[Salon name]</span>
+<span style="font-size: 12px; color: #5E5670">★ 4.6 · Nugegoda</span>
+</div></a>
+<a href="SalonDetail.dc.html" style="flex: 0 0 168px; display: flex; flex-direction: column; border-radius: 16px; background: #FFFFFF; border: 1px solid #ECE6F3; overflow: hidden; box-shadow: 0 1px 2px rgba(51,25,90,0.04), 0 10px 28px rgba(51,25,90,0.07)">
+<div style="position: relative">
+<img src="/_blob/210eb21f2d4f420fac3d56ecf94773f6" alt="Illustration of a spa room" style="width: 168px; height: 124px; background: #E6DDF2; object-fit: cover; display: block">
+<span style="position: absolute; left: 8px; top: 8px; padding: 3px 8px; border-radius: 10px; background: #FFFFFF; color: #5E5670; font-size: 10px; font-weight: 700; letter-spacing: 0.5px">STANDARD</span>
+</div>
+<div style="padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 600">[Salon name]</span>
+<span style="font-size: 12px; color: #5E5670">★ 4.4 · Dehiwala</span>
+</div></a>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700">Popular services <span style="font-size: 12px; font-weight: 500; color: #5E5670">· LKR</span></h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<a href="Salons.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 2px; border-radius: 14px; background: #F1EAF8">
+<span style="font-size: 13px; font-weight: 600">Haircut</span>
+<span style="font-size: 11px; color: #0B5F59">from 2,500</span></a>
+<a href="Salons.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 2px; border-radius: 14px; background: #F1EAF8">
+<span style="font-size: 13px; font-weight: 600">Facial</span>
+<span style="font-size: 11px; color: #0B5F59">from 4,500</span></a>
+<a href="Salons.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 2px; border-radius: 14px; background: #F1EAF8">
+<span style="font-size: 13px; font-weight: 600">Nail art</span>
+<span style="font-size: 11px; color: #0B5F59">from 3,000</span></a>
+<a href="Salons.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 2px; border-radius: 14px; background: #F1EAF8">
+<span style="font-size: 13px; font-weight: 600">Spa</span>
+<span style="font-size: 11px; color: #0B5F59">from 6,500</span></a>
+</div>
+</div>
+</div>
+
+<nav aria-label="Main" style="position: absolute; left: 16px; right: 16px; bottom: 16px; height: 64px; border-radius: 32px; background: #FFFFFF; border: 1px solid #ECE6F3; box-shadow: 0 12px 32px rgba(51,25,90,0.16); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0 8px; box-sizing: border-box">
+<a href="Main.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #4B2A7B">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4B2A7B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+<span style="font-size: 11px; font-weight: 700">Home</span></a>
+<a href="Salons.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #5E5670">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5E5670" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+<span style="font-size: 11px; font-weight: 500">Book</span></a>
+<a href="Appointments.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #5E5670">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5E5670" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+<span style="font-size: 11px; font-weight: 500">Bookings</span></a>
+<a href="Profile.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #5E5670">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5E5670" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+<span style="font-size: 11px; font-weight: 500">Profile</span></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

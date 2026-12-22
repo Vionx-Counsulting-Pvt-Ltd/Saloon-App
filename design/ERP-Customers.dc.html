@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ERP – Customers and loyalty</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4B2A7B;text-decoration:none}a:hover{color:#33195A}
+button,input,select,textarea{font-family:Inter,sans-serif}
+.nav a:hover{background:rgba(255,255,255,0.08)}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{padding:12px 14px;border-bottom:1px solid #ECE6F3;text-align:left;font-size:13px}
+.t thead th{font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:#5E5670;font-weight:600;background:#FBF9FD}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="min-height: 960px; display: flex; flex-wrap: wrap; background: #F6F4FA; font-family: Inter, sans-serif; color: #4B2A7B">
+<aside class="nav" style="flex: 1 1 240px; max-width: 260px; background: #33195A; color: #FFFFFF; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px 20px"><span style="width: 36px; height: 36px; border-radius: 10px; background: #2EC4B6; color: #33195A; font-weight: 700; display: flex; align-items: center; justify-content: center">E</span><span style="display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 15px">[Your ERP]</span><span style="font-size: 11px; color: #D9CCEC">Salon module</span></span></div>
+<span style="font-size: 10px; letter-spacing: 1.2px; color: #BFAEDB; padding: 8px 10px 4px">SALON</span>
+<a href="ERP-Salon-Dashboard.dc.html" style="padding: 10px 12px; border-radius: 10px; color: #EDE6F7; font-size: 14px">Dashboard</a>
+<a href="ERP-Appointments.dc.html" style="padding: 10px 12px; border-radius: 10px; color: #EDE6F7; font-size: 14px">Appointments &amp; calendar</a>
+<a href="ERP-Customers.dc.html" aria-current="page" style="padding: 10px 12px; border-radius: 10px; background: rgba(46,196,182,0.18); color: #7FE0D6; font-size: 14px; font-weight: 600">Customers &amp; loyalty</a>
+<a href="ERP-Services.dc.html" style="padding: 10px 12px; border-radius: 10px; color: #EDE6F7; font-size: 14px">Services &amp; pricing</a>
+<a href="ERP-Staff.dc.html" style="padding: 10px 12px; border-radius: 10px; color: #EDE6F7; font-size: 14px">Staff &amp; commissions</a>
+<a href="ERP-Inventory.dc.html" style="padding: 10px 12px; border-radius: 10px; color: #EDE6F7; font-size: 14px">Inventory</a>
+<a href="ERP-Marketing.dc.html" style="padding: 10px 12px; border-radius: 10px; color: #EDE6F7; font-size: 14px">Offers &amp; marketing</a>
+<a href="ERP-Reviews.dc.html" style="padding: 10px 12px; border-radius: 10px; color: #EDE6F7; font-size: 14px">Reviews &amp; tiers</a>
+<span style="font-size: 10px; letter-spacing: 1.2px; color: #BFAEDB; padding: 16px 10px 4px">LINKED ERP MODULES</span>
+<a href="#" style="padding: 10px 12px; border-radius: 10px; color: #EDE6F7; font-size: 14px">Finance &amp; GL</a>
+<a href="#" style="padding: 10px 12px; border-radius: 10px; color: #EDE6F7; font-size: 14px">HR &amp; payroll</a>
+<a href="#" style="padding: 10px 12px; border-radius: 10px; color: #EDE6F7; font-size: 14px">Reports</a>
+<a href="#" style="padding: 10px 12px; border-radius: 10px; color: #EDE6F7; font-size: 14px">Settings</a>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between"><div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700">Customers &amp; loyalty</h1><span style="font-size: 14px; color: #5E5670">All branches · app and walk-in clients</span></div><div style="display: flex; flex-wrap: wrap; gap: 10px"><input type="search" aria-label="Search name or mobile" placeholder="Search name or mobile" style="height: 44px; width: 240px; max-width: 100%; border-radius: 12px; border: 1px solid #E2DAEE; padding: 0 14px; font-size: 14px; color: #4B2A7B; background: #FFFFFF; box-sizing: border-box"><button style="height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #E2DAEE; background: #FFFFFF; color: #4B2A7B; font: 600 14px Inter, sans-serif; cursor: pointer">Export</button><button style="height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #4B2A7B; color: #FFFFFF; font: 600 14px Inter, sans-serif; cursor: pointer">+ Add customer</button></div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px"><div style="background: #FFFFFF; border-radius: 16px; border: 1px solid #ECE6F3; box-shadow: 0 1px 2px rgba(51,25,90,0.04), 0 10px 28px rgba(51,25,90,0.07); padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E5670">Total clients</span><span style="font-size: 26px; font-weight: 700">1,250</span><span style="font-size: 12px; color: #5E5670">+32 this month</span></div><div style="background: #FFFFFF; border-radius: 16px; border: 1px solid #ECE6F3; box-shadow: 0 1px 2px rgba(51,25,90,0.04), 0 10px 28px rgba(51,25,90,0.07); padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E5670">Repeat rate</span><span style="font-size: 26px; font-weight: 700">68%</span><span style="font-size: 12px; color: #5E5670">Visited 2+ times in 90 days</span></div><div style="background: #FFFFFF; border-radius: 16px; border: 1px solid #ECE6F3; box-shadow: 0 1px 2px rgba(51,25,90,0.04), 0 10px 28px rgba(51,25,90,0.07); padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E5670">Loyalty members</span><span style="font-size: 26px; font-weight: 700">840</span><span style="font-size: 12px; color: #5E5670">67% of clients</span></div><div style="background: #FFFFFF; border-radius: 16px; border: 1px solid #ECE6F3; box-shadow: 0 1px 2px rgba(51,25,90,0.04), 0 10px 28px rgba(51,25,90,0.07); padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E5670">Points outstanding</span><span style="font-size: 26px; font-weight: 700">412,600</span><span style="font-size: 12px; color: #5E5670">Liability LKR 412,600</span></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start"><section style="flex: 3 1 560px; min-width: 0; background: #FFFFFF; border-radius: 16px; border: 1px solid #ECE6F3; box-shadow: 0 1px 2px rgba(51,25,90,0.04), 0 10px 28px rgba(51,25,90,0.07); overflow: hidden"><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 18px 20px"><h2 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700">Client list</h2><span style="font-size: 13px; color: #5E5670">Showing 7 of 1,250</span></div><div style="overflow-x: auto"><table class="t" style="width: 100%; min-width: 640px">
+<thead><tr><th scope="col" style="width: 20%">Client</th><th scope="col" style="width: 16%">Mobile</th><th scope="col" style="width: 9%; text-align: right">Visits</th><th scope="col" style="width: 14%">Last visit</th><th scope="col" style="width: 15%; text-align: right">Spend (LKR)</th><th scope="col" style="width: 13%">Tier</th><th scope="col" style="width: 13%; text-align: right">Points</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="font-weight: 600">Nimali Perera</th><td>077 123 4567</td><td style="text-align: right">12</td><td>21 Dec</td><td style="text-align: right">86,400</td><td><span style="padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #EEE9F4; color: #5E5670">Silver</span></td><td style="text-align: right">1,240</td></tr>
+<tr><th scope="row" style="font-weight: 600">Sachini Ranasinghe</th><td>071 555 0142</td><td style="text-align: right">27</td><td>21 Dec</td><td style="text-align: right">241,900</td><td><span style="padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #E6DDF2; color: #4B2A7B">Platinum</span></td><td style="text-align: right">3,410</td></tr>
+<tr><th scope="row" style="font-weight: 600">Amaya Fernando</th><td>076 555 0177</td><td style="text-align: right">8</td><td>21 Dec</td><td style="text-align: right">52,300</td><td><span style="padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #EEE9F4; color: #5E5670">Silver</span></td><td style="text-align: right">620</td></tr>
+<tr><th scope="row" style="font-weight: 600">Tharushi Kumari</th><td>070 555 0119</td><td style="text-align: right">3</td><td>02 Dec</td><td style="text-align: right">31,000</td><td><span style="padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #EEE9F4; color: #5E5670">Silver</span></td><td style="text-align: right">310</td></tr>
+<tr><th scope="row" style="font-weight: 600">Hiruni Dias</th><td>077 555 0163</td><td style="text-align: right">19</td><td>18 Dec</td><td style="text-align: right">158,700</td><td><span style="padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #DDF5F2; color: #0B5F59">Gold</span></td><td style="text-align: right">1,890</td></tr>
+<tr><th scope="row" style="font-weight: 600">Dinithi Wijesinghe</th><td>075 555 0108</td><td style="text-align: right">15</td><td>15 Dec</td><td style="text-align: right">124,250</td><td><span style="padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #DDF5F2; color: #0B5F59">Gold</span></td><td style="text-align: right">1,560</td></tr>
+<tr><th scope="row" style="font-weight: 600">Kavindi Silva</th><td>078 555 0131</td><td style="text-align: right">1</td><td>11 Dec</td><td style="text-align: right">4,500</td><td><span style="padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #EEE4F8; color: #5B2E8A">New</span></td><td style="text-align: right">45</td></tr>
+</tbody>
+</table></div></section><div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px"><section style="background: #FFFFFF; border-radius: 16px; border: 1px solid #ECE6F3; box-shadow: 0 1px 2px rgba(51,25,90,0.04), 0 10px 28px rgba(51,25,90,0.07); padding: 18px 20px; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700">Selected: Nimali Perera</h2><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px"><span>Preferred stylist</span><span style="font-weight: 600">Dilani</span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px"><span>Favourite service</span><span style="font-weight: 600">Haircut &amp; blow-dry</span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px"><span>Notes</span><span style="font-weight: 600">Sensitive skin</span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px"><span>Next booking</span><span style="font-weight: 600; color: #0E7C74">Wed 23 Dec · 10:30</span></div><button style="height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #E2DAEE; background: #FFFFFF; color: #4B2A7B; font: 600 14px Inter, sans-serif; cursor: pointer">Open full history</button></section><section style="background: #FFFFFF; border-radius: 16px; border: 1px solid #ECE6F3; box-shadow: 0 1px 2px rgba(51,25,90,0.04), 0 10px 28px rgba(51,25,90,0.07); padding: 18px 20px; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700">Loyalty rules</h2><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px"><span>Earn rate</span><span style="font-weight: 600">1 point / LKR 100</span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px"><span>Gold from</span><span style="font-weight: 600">1,500 points</span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px"><span>Platinum from</span><span style="font-weight: 600">3,000 points</span></div><button style="height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #E2DAEE; background: #FFFFFF; color: #4B2A7B; font: 600 14px Inter, sans-serif; cursor: pointer">Edit rules</button></section></div></div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
