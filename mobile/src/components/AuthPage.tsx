@@ -13,11 +13,11 @@ export function AuthPage({ title, sub, children }: { title: string; sub: string;
     // Same look as the welcome page: dark portrait on top, form on a rounded sheet.
     return (
       <KeyboardAvoidingView style={{ flex: 1, backgroundColor: '#000' }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <View style={[s.column, { paddingTop: Math.max(inset.top, 12) + 6, paddingHorizontal: 20, paddingBottom: 48, minHeight: Math.max(inset.top, 12) + 198, justifyContent: 'space-between', overflow: 'hidden' }]}>
-          <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, aspectRatio: 780 / 540 }}><Image source={loginArt} style={{ width: '100%', height: '100%' }} /></View>
+        <View style={[s.column, { paddingTop: Math.max(inset.top, 12) + 6, paddingHorizontal: 20, paddingBottom: 48, minHeight: '40%', justifyContent: 'space-between', overflow: 'hidden' }]}>
+          <View style={{ position: 'absolute', top: 0, right: 0, bottom: 0, aspectRatio: 780 / 680 }}><Image source={loginArt} style={{ width: '100%', height: '100%' }} /></View>
           <View style={{ minHeight: 44 }}>{router.canGoBack() && <IconButton icon="chevron-back" label="Back" onPress={goBack} />}</View>
-          <View style={{ width: '58%', gap: 4 }}>
-            <Text accessibilityRole="header" style={{ fontFamily: f.serif, fontSize: 25, lineHeight: 32, color: c.white }}>{title}</Text>
+          <View style={{ width: '64%', gap: 4 }}>
+            <Text accessibilityRole="header" style={{ fontFamily: f.serif, fontSize: 28, lineHeight: 35, color: c.white }}>{title}</Text>
             <T size={13} color="#E9E2E1" style={{ lineHeight: 19 }}>{sub}</T>
           </View>
         </View>
